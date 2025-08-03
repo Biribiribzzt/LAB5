@@ -1,0 +1,48 @@
+graph TD
+    subgraph A
+        direction LR
+        HeadA[("head")] --> AppleA[("Apple")];
+        AppleA -- next --> BananaA[("Banana")];
+        BananaA -- next --> CherryA[("Cherry")];
+        CherryA -- next --> DateA[("Date")];
+        DateA -- next --> FigA[("Fig")];
+        FigA --> TailA[("tail")];
+
+        BananaA -- prev --> AppleA;
+        CherryA -- prev --> BananaA;
+        DateA -- prev --> CherryA;
+        FigA -- prev --> DateA;
+        
+        style BananaA fill:#f9f,stroke:#333,stroke-width:2px
+        style CherryA fill:#bbf,stroke:#333,stroke-width:2px
+        
+        noteA1["p.prev (Banana)"] --> BananaA;
+        noteA2["p (Cherry)"] --> CherryA;
+    end
+
+    subgraph B[After the call]
+        direction LR
+        HeadB[("head")] --> AppleB[("Apple")];
+        AppleB -- next --> BananaB[("Banana")];
+        
+        %% The new links are formed here
+        BananaB -- "next" --> Mango[("Mango")];
+        Mango -- "next" --> CherryB[("Cherry")];
+        
+        CherryB -- next --> DateB[("Date")];
+        DateB -- next --> FigB[("Fig")];
+        FigB --> TailB[("tail")];
+
+        BananaB -- prev --> AppleB;
+        
+        %% The new links are formed here
+        Mango -- "prev" --> BananaB;
+        CherryB -- "prev" --> Mango;
+        
+        DateB -- prev --> CherryB;
+        FigB -- prev --> DateB;
+        
+        style Mango fill:#9f9,stroke:#333,stroke-width:4px
+    end
+
+    A --> B

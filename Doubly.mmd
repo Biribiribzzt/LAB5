@@ -1,0 +1,31 @@
+classDiagram
+    class DoublyLinkedList {
+        -Node head
+        -Node tail
+        -int size
+        +DoublyLinkedList()
+        +isEmpty(): boolean
+        +size(): int
+        +addFirst(E e): void
+        +addLast(E e): void
+        +removeFirst(): E
+        +removeLast(): E
+        +first(): E
+        +last(): E
+        +toString(): String
+    }
+
+    class Node {
+        -E element
+        -Node prev
+        -Node next
+        +Node(E e, Node p, Node n)
+        +getElement(): E
+        +getPrev(): Node
+        +getNext(): Node
+        +setPrev(Node p): void
+        +setNext(Node n): void
+    }
+
+    DoublyLinkedList  --o  Node : contains
+

@@ -1,0 +1,58 @@
+classDiagram
+    direction LR
+
+    class Iterable~E~ {
+        <<interface>>
+        +iterator() Iterator~E~
+    }
+
+    class Iterator~E~ {
+        <<interface>>
+        +hasNext() boolean
+        +next() E
+        +remove() void
+    }
+
+    class DoublyLinkedList~E~ {
+        -head: Node~E~
+        -tail: Node~E~
+        -size: int
+        +DoublyLinkedList()
+        +addFirst(E element): void
+        +addLast(E element): void
+        +addbetween(E element, int index1, int index2): void
+        +removeFirst(): E
+        +removeLast(): E
+        -remove(Node~E~ nodeToRemove): E
+        +getFirst(): E
+        +getLast(): E
+        +get(int index): E
+        +isEmpty(): boolean
+        +size(): int
+        +toString(): String
+        +iterator(): Iterator~E~
+    }
+
+    class Node {
+        <<private static nested>>
+        ~data: E
+        ~next: Node~E~
+        ~prev: Node~E~
+        ~Node(E data)
+    }
+
+    class DllIterator {
+        <<private inner>>
+        -current: Node~E~
+        -lastReturned: Node~E~
+        +DoublyLinkedListIterator()
+        +hasNext(): boolean
+        +next(): E
+        +remove(): void
+    }
+
+    DoublyLinkedList~E~ --|> Iterable~E~ : implements
+    DoublyLinkedList~E~ "1" *-- "0..n" Node : contains
+    DoublyLinkedList~E~ o-- DllIterator : creates
+    DllIterator --|> Iterator~E~ : implements
+    DllIterator ..> Node : uses

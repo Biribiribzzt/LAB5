@@ -1,0 +1,45 @@
+graph TD
+    subgraph A["Before the call to addbetween('Mango', 3, 4)"]
+        direction LR
+        HeadA[("head")] --> AppleA[("Apple")];
+        AppleA -- next --> BananaA[("Banana")];
+        BananaA -- next --> CherryA[("Cherry")];
+        CherryA -- next --> DateA[("Date")];
+        DateA -- next --> FigA[("Fig")];
+        FigA --> TailA[("tail")];
+
+        BananaA -- prev --> AppleA;
+        CherryA -- prev --> BananaA;
+        DateA -- prev --> CherryA;
+        FigA -- prev --> DateA;
+        
+        style CherryA fill:#f9f,stroke:#333,stroke-width:2px
+        style DateA fill:#bbf,stroke:#333,stroke-width:2px
+        
+        noteA1["prevNode (at index 2)"] --> CherryA;
+        noteA2["current (at index 3)"] --> DateA;
+    end
+
+    subgraph B["After the call"]
+        direction LR
+        HeadB[("head")] --> AppleB[("Apple")];
+        AppleB -- next --> BananaB[("Banana")];
+        BananaB -- next --> CherryB[("Cherry")];
+        
+        CherryB -- next --> Mango[("Mango")];
+        Mango -- next --> DateB[("Date")];
+        
+        DateB -- next --> FigB[("Fig")];
+        FigB --> TailB[("tail")];
+
+        BananaB -- prev --> AppleB;
+        CherryB -- prev --> BananaB;
+        
+        Mango -- prev --> CherryB;
+        DateB -- prev --> Mango;
+        
+        FigB -- prev --> DateB;
+        
+        style Mango fill:#9f9,stroke:#333,stroke-width:4px
+    end
+    A --> B
